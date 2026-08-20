@@ -1,5 +1,8 @@
 {
-  "name": "product-ui-marketplace",
+  "name": "product-ui",
+  "owner": {
+    "name": "Jesse Allomes"
+  },
   "displayName": "Product UI",
   "marketplaceUrl": "https://github.com/JesseAllomes/product-ui",
   "plugins": [

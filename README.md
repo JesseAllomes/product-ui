@@ -22,7 +22,7 @@ As a plugin (recommended — gives you updates via the marketplace):
 
 ```
 /plugin marketplace add JesseAllomes/product-ui
-/plugin install product-ui@product-ui-marketplace
+/plugin install product-ui@product-ui
 ```
 
 Or drop the skill in directly without the plugin system:
@@ -54,7 +54,7 @@ plugin directly:
 
 ```
 grok plugin marketplace add JesseAllomes/product-ui
-grok plugin install product-ui@product-ui-marketplace
+grok plugin install product-ui@product-ui
 ```
 
 If your Grok Build version doesn't expose that install subcommand, open the
