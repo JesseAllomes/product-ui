@@ -48,9 +48,22 @@ cp -r product-ui/skills/product-ui .codex/skills/product-ui      # project
 
 ### Grok Build
 
-Grok Build reads `SKILL.md` skills from `~/.grok/skills/` (global) or
-`.grok/skills/` (project), and also auto-reads a `.claude/skills/` directory
-if present in a project:
+Grok Build is Claude Code-plugin compatible and reads the same
+`.claude-plugin/` manifests, so it can install this repo as a marketplace
+plugin directly:
+
+```
+grok plugin marketplace add JesseAllomes/product-ui
+grok plugin install product-ui@product-ui-marketplace
+```
+
+If your Grok Build version doesn't expose that install subcommand, open the
+interactive Marketplace tab instead and press `i` on `product-ui` to install.
+
+Or skip the plugin system and drop the skill in directly — Grok Build also
+reads plain `SKILL.md` skills from `~/.grok/skills/` (global) or
+`.grok/skills/` (project), as well as any `.claude/skills/` directory in a
+project:
 
 ```
 git clone https://github.com/JesseAllomes/product-ui.git
