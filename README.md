@@ -36,8 +36,14 @@ cp -r product-ui/skills/product-ui .claude/skills/product-ui     # project
 
 ### Codex CLI
 
-Codex reads `SKILL.md` skills from `~/.codex/skills/` (personal) or
-`.codex/skills/` (project):
+Using [`npx skills`](https://github.com/vercel-labs/skills) (recommended — requires Node.js):
+
+```
+npx skills add https://github.com/JesseAllomes/product-ui/ -a codex
+```
+
+Or drop the skill in directly — Codex reads `SKILL.md` skills from
+`~/.codex/skills/` (personal) or `.codex/skills/` (project):
 
 ```
 git clone https://github.com/JesseAllomes/product-ui.git
