@@ -49,16 +49,11 @@ cp -r product-ui/skills/product-ui .codex/skills/product-ui      # project
 ### Grok Build
 
 Grok Build reads its own marketplace manifest at `.grok-plugin/marketplace.json`
-(present in this repo alongside the Claude one), so it installs as a
-marketplace plugin directly:
+(present in this repo alongside the Claude one):
 
 ```
-grok plugin marketplace add JesseAllomes/product-ui
-grok plugin install product-ui@product-ui --trust
+grok plugin install JesseAllomes/product-ui --trust
 ```
-
-If your Grok Build version doesn't expose that install subcommand, open the
-interactive Marketplace tab instead and press `i` on `product-ui` to install.
 
 Or skip the plugin system and drop the skill in directly — Grok Build also
 reads plain `SKILL.md` skills from `~/.grok/skills/` (global) or
