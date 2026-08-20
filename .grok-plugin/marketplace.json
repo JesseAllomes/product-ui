@@ -1,0 +1,20 @@
+{
+  "name": "product-ui",
+  "description": "Load-first UI skill: picks web vs native, decodes styleguides, runs a prototype loop before any production UI.",
+  "owner": {
+    "name": "Jesse Allomes"
+  },
+  "plugins": [
+    {
+      "name": "product-ui",
+      "displayName": "Product UI",
+      "description": "Load before creating or reshaping any UI (web, desktop, WinUI). Picks web vs native from the job, decodes styleguides, runs a 3-4 prototype loop, and blocks production UI until the user confirms build readiness.",
+      "category": "design",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "keywords": ["ui", "design", "frontend", "winui", "prototyping", "skill"]
+    }
+  ]
+}

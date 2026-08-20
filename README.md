@@ -48,13 +48,13 @@ cp -r product-ui/skills/product-ui .codex/skills/product-ui      # project
 
 ### Grok Build
 
-Grok Build is Claude Code-plugin compatible and reads the same
-`.claude-plugin/` manifests, so it can install this repo as a marketplace
-plugin directly:
+Grok Build reads its own marketplace manifest at `.grok-plugin/marketplace.json`
+(present in this repo alongside the Claude one), so it installs as a
+marketplace plugin directly:
 
 ```
 grok plugin marketplace add JesseAllomes/product-ui
-grok plugin install product-ui@product-ui
+grok plugin install product-ui@product-ui --trust
 ```
 
 If your Grok Build version doesn't expose that install subcommand, open the
