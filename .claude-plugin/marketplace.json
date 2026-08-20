@@ -1,0 +1,20 @@
+{
+  "name": "product-ui-marketplace",
+  "displayName": "Product UI",
+  "marketplaceUrl": "https://github.com/JesseAllomes/product-ui",
+  "plugins": [
+    {
+      "name": "product-ui",
+      "displayName": "Product UI",
+      "description": "Load before creating or reshaping any UI (web, desktop, WinUI). Picks web vs native from the job, decodes styleguides, runs a 3-4 prototype loop, and blocks production UI until the user confirms build readiness.",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "owner": "JesseAllomes",
+        "repo": "product-ui",
+        "path": "."
+      },
+      "keywords": ["ui", "design", "frontend", "winui", "prototyping", "skill"]
+    }
+  ]
+}
