@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "root": "C:/Users/jallomes/Projects/personal/azure-telemetry-design-plugin",
+  "head": "",
+  "dirty_fingerprint": "d410f6b972f3c2994fe1067934250090cb0fe54175b3c629d56c11d964542e2b",
+  "dirty_files": 4,
+  "verify_config_fingerprint": "00ce9ee58ad8770625f9898500af160bb6ba911f48358a89368194ce77da1176",
+  "verify_block_fingerprint": "ca6141469dee0e87f072b93170ffe3fab9cf62fc0410d8e2bd8f677908200cef",
+  "verify_entries": 1,
+  "config_files": [],
+  "generated": "2026-08-19T05:56:07+00:00",
+  "scan": {
+    "files": 4,
+    "lines": 2034,
+    "depth2": [
+      {
+        "path": "(root)",
+        "files": 4,
+        "lines": 2034
+      }
+    ],
+    "skipped_links": []
+  },
+  "stack": [
+    "unknown(no recognised manifest)"
+  ],
+  "languages": [
+    "python(inferred: 3/3 indexed file(s))"
+  ],
+  "dead_code_candidates": [
+    "main.py::telemetry_socket"
+  ],
+  "gate3_required": true
+}

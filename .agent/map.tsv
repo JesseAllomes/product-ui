@@ -1,0 +1,67 @@
+# schema=2
+# root=C:/Users/jallomes/Projects/personal/azure-telemetry-design-plugin
+# generated=2026-08-20T01:58:27+00:00
+# COVERAGE: partial
+# engine=python:ast; javascript:regex(partial); others=UNSUPPORTED
+FluidTelemetryDashboard.tsx	1787118511889483900:30895	UNSUPPORTED			
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryError	124	136
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryError.__init__	127	136
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient	139	340
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient.__init__	142	183
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient.__aenter__	185	187
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient.__aexit__	189	190
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient.start	192	200
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient.close	202	214
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient.fetch_telemetry	216	282
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient._query_once	284	319
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient._backoff	321	326
+azure_client.py	1787118452290894300:21981	OK	AzureTelemetryClient._refresh_token_forever	328	340
+azure_client.py	1787118452290894300:21981	OK	_normalize_tables	343	404
+azure_client.py	1787118452290894300:21981	OK	_urgency_weight	407	430
+azure_client.py	1787118452290894300:21981	OK	_style_tokens	433	441
+azure_client.py	1787118452290894300:21981	OK	_summarize	444	467
+azure_client.py	1787118452290894300:21981	OK	_as_json_list	470	478
+azure_client.py	1787118452290894300:21981	OK	_json_safe	481	495
+azure_client.py	1787118452290894300:21981	OK	_as_datetime	498	508
+azure_client.py	1787118452290894300:21981	OK	_as_int	511	515
+azure_client.py	1787118452290894300:21981	OK	_as_float	518	523
+azure_client.py	1787118452290894300:21981	OK	_http_status	526	529
+azure_client.py	1787118452290894300:21981	OK	_retry_after_seconds	532	549
+azure_client.py	1787118452290894300:21981	OK	_action_for_http_status	552	566
+logger_archiver.py	1787118283646253800:13110	OK	TelemetryArchiveError	32	33
+logger_archiver.py	1787118283646253800:13110	OK	append_telemetry	36	51
+logger_archiver.py	1787118283646253800:13110	OK	archive_logs_once	54	64
+logger_archiver.py	1787118283646253800:13110	OK	archive_logs_forever	67	94
+logger_archiver.py	1787118283646253800:13110	OK	_resolve_log_directory	97	105
+logger_archiver.py	1787118283646253800:13110	OK	_append_configured_record	108	119
+logger_archiver.py	1787118283646253800:13110	OK	_archive_configured_logs	122	126
+logger_archiver.py	1787118283646253800:13110	OK	_append_record	129	155
+logger_archiver.py	1787118283646253800:13110	OK	_has_valid_array_frame	158	170
+logger_archiver.py	1787118283646253800:13110	OK	_find_array_end	173	187
+logger_archiver.py	1787118283646253800:13110	OK	_repair_json_array	190	218
+logger_archiver.py	1787118283646253800:13110	OK	_archive_logs	221	293
+logger_archiver.py	1787118283646253800:13110	OK	_date_from_log_name	296	303
+logger_archiver.py	1787118283646253800:13110	OK	_sha256	306	311
+logger_archiver.py	1787118283646253800:13110	OK	_serialize_exception	314	323
+logger_archiver.py	1787118283646253800:13110	OK	_json_safe	326	335
+logger_archiver.py	1787118283646253800:13110	OK	_atomic_write	338	350
+logger_archiver.py	1787118283646253800:13110	OK	_fsync_directory	353	360
+logger_archiver.py	1787118283646253800:13110	OK	_directory_lock	364	400
+main.py	1787118139411026700:8537	OK	_Client	29	31
+main.py	1787118139411026700:8537	OK	_LogItem	35	37
+main.py	1787118139411026700:8537	OK	ConnectionManager	40	90
+main.py	1787118139411026700:8537	OK	ConnectionManager.__init__	43	46
+main.py	1787118139411026700:8537	OK	ConnectionManager.connect	48	59
+main.py	1787118139411026700:8537	OK	ConnectionManager.disconnect	61	63
+main.py	1787118139411026700:8537	OK	ConnectionManager.broadcast	65	85
+main.py	1787118139411026700:8537	OK	ConnectionManager._send	87	90
+main.py	1787118139411026700:8537	OK	TelemetryRuntime	93	192
+main.py	1787118139411026700:8537	OK	TelemetryRuntime.__init__	96	105
+main.py	1787118139411026700:8537	OK	TelemetryRuntime.start	107	118
+main.py	1787118139411026700:8537	OK	TelemetryRuntime.stop	120	142
+main.py	1787118139411026700:8537	OK	TelemetryRuntime._produce	144	180
+main.py	1787118139411026700:8537	OK	TelemetryRuntime._write_logs	182	192
+main.py	1787118139411026700:8537	OK	_error_payload	195	200
+main.py	1787118139411026700:8537	OK	_allowed_websocket_origins	203	205
+main.py	1787118139411026700:8537	OK	lifespan	209	216
+main.py	1787118139411026700:8537	OK	telemetry_socket	223	246
