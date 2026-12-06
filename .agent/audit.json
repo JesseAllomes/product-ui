@@ -1,22 +1,27 @@
 {
   "schema": 1,
   "root": "C:/Users/jallomes/Projects/personal/azure-telemetry-design-plugin",
-  "head": "",
-  "dirty_fingerprint": "d410f6b972f3c2994fe1067934250090cb0fe54175b3c629d56c11d964542e2b",
-  "dirty_files": 4,
+  "head": "4d2a6dfe58506c8d73ed0c7067039a25065d1566",
+  "dirty_fingerprint": "b9a8816e585d5eaae36410a797c929afa619999265d5b3e4b5cebab270c98a51",
+  "dirty_files": 0,
   "verify_config_fingerprint": "00ce9ee58ad8770625f9898500af160bb6ba911f48358a89368194ce77da1176",
-  "verify_block_fingerprint": "ca6141469dee0e87f072b93170ffe3fab9cf62fc0410d8e2bd8f677908200cef",
+  "verify_block_fingerprint": "a52900f76667d1e404af7ce32e5512a2645d0b3f9f93cbea10de0d11e5c09021",
   "verify_entries": 1,
   "config_files": [],
-  "generated": "2026-08-19T05:56:07+00:00",
+  "generated": "2026-12-06T07:08:28+00:00",
   "scan": {
-    "files": 4,
-    "lines": 2034,
+    "files": 5,
+    "lines": 1086,
     "depth2": [
       {
-        "path": "(root)",
+        "path": "skills/product-ui",
         "files": 4,
-        "lines": 2034
+        "lines": 950
+      },
+      {
+        "path": "tools",
+        "files": 1,
+        "lines": 136
       }
     ],
     "skipped_links": []
@@ -25,10 +30,9 @@
     "unknown(no recognised manifest)"
   ],
   "languages": [
-    "python(inferred: 3/3 indexed file(s))"
+    "javascript(inferred: 4/5 indexed file(s))",
+    "python(inferred: 1/5 indexed file(s))"
   ],
-  "dead_code_candidates": [
-    "main.py::telemetry_socket"
-  ],
+  "dead_code_candidates": [],
   "gate3_required": true
 }

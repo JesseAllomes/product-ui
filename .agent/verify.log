@@ -1,7 +1,6 @@
-# dc_verify final 2026-08-19T05:46:36+00:00
-# changed: 0 file(s) (DC:VERIFY)
-# NOTE: no usable change set (non-git, or git unavailable); running configured checks unscoped
+# dc_verify fast 2026-12-06T05:51:16+00:00
+# changed: 10 file(s) (DC:VERIFY)
 
-== python-compile [PASS] ['python', '-m', 'py_compile', 'azure_client.py', 'logger_archiver.py', 'main.py'] (cwd .)
-   host-approved record from 2026-08-19T05:46:25+00:00
+== repo-check [PASS] ['python', 'tools/check.py'] (cwd .)
+   host-approved record from 2026-12-06T05:51:14+00:00
 

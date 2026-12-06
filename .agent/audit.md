@@ -2,10 +2,10 @@
 # Audit
 
 Root: `C:/Users/jallomes/Projects/personal/azure-telemetry-design-plugin`  
-Generated: 2026-08-19T05:56:07+00:00  
-HEAD: (none)
+Generated: 2026-12-06T07:08:28+00:00  
+HEAD: 4d2a6dfe58506c8d73ed0c7067039a25065d1566
 
-4 source file(s), 2034 line(s). COVERAGE: partial — indexed extensions only.
+5 source file(s), 1086 line(s). COVERAGE: partial — indexed extensions only.
 
 ## Stack
 
@@ -13,16 +13,16 @@ HEAD: (none)
 
 ## Languages (inferred from extensions, not declared)
 
-- python(inferred: 3/3 indexed file(s))
+- javascript(inferred: 4/5 indexed file(s))
+- python(inferred: 1/5 indexed file(s))
 
 ## Totals (rolled up to depth 2)
 
 | path | files | lines |
 |---|---|---|
-| (root) | 4 | 2034 |
+| skills/product-ui | 4 | 950 |
+| tools | 1 | 136 |
 
 ## Dead-code candidates (unverified)
 
-- main.py::telemetry_socket
-
-Candidates only. A name reached through `getattr`, an entry point or a template is invisible to this count.
+- none

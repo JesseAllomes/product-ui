@@ -4,5 +4,19 @@
     "status": "pass",
     "when": "2026-08-19T05:46:25+00:00",
     "log": "C:\\Users\\jallomes\\Projects\\srs\\.tmp\\dc-azure\\python-compile.log"
+  },
+  "tier:fast": {
+    "digest": "verify:a52900f76667",
+    "tree": "sha256:2c320ee5eef94e02",
+    "status": "pass",
+    "when": "2026-12-06T05:51:19+00:00",
+    "log": "verify.log"
+  },
+  "repo-check": {
+    "digest": "sha256:5e837f5a26f2",
+    "tree": "sha256:40c6c1afefa53e4b",
+    "status": "pass",
+    "when": "2026-12-06T07:00:58+00:00",
+    "log": "C:/Users/jallomes/AppData/Local/Temp/claude/s/175603099756/scratchpad/check-kit.log"
   }
 }
