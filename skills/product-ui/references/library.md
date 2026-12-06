@@ -30,7 +30,7 @@ Overwrite a slug only after stating it already exists.
 
 ## When to load
 
-At the start of a job, if `library/` has files, list slugs and kinds in one short line. Load when the user picks, or when they say mix (“layout from srs-ledger, theme from invoice-importer”).
+At the start of a job, if `library/` has files, list slugs and kinds in one short line. Load when the user picks, or when they say mix (“layout from ops-ledger, theme from invoice-importer”).
 
 Product lock files load first for *this* repo (reshape). Library is for other products and for mixing.
 
@@ -38,10 +38,10 @@ Product lock files load first for *this* repo (reshape). Library is for other pr
 
 ```
 ---
-slug: srs-ledger
+slug: ops-ledger
 kind: layout
 saved: 2026-08-20
-from: lightyear-qbo-integration
+from: ledger-sync
 ---
 
 Spatial system, chrome, nav, density, screens.
