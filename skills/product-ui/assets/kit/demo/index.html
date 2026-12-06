@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product-ui kit demo</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:6px}
+h1{font:600 22px/1.1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0}
+.sub{color:var(--mu);font-size:12px}
+.grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:99px;background:var(--sf);border:1px solid var(--rule);font-size:12px;color:var(--ink2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.btn{height:32px;padding:0 13px;border-radius:8px;border:1px solid var(--rule);background:var(--sf);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s var(--pu-standard),border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ac)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none}
+.sw input{appearance:none;width:34px;height:20px;border-radius:99px;background:var(--sf3);position:relative;margin:0;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--sf);transition:transform .25s var(--pu-overshoot)}
+.sw input:checked{background:var(--ac)}.sw input:checked::after{transform:translateX(14px)}
+.pu-bar{margin:6px 0 2px}.pu-bar-label{margin-bottom:6px}
+#tiles{margin-bottom:14px}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.pu-card{background:var(--sf);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;position:relative;overflow:hidden}
+.pu-card h2{font-size:13.5px;font-weight:600;margin:0}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pu-stage{height:340px}
+.note{font-size:11.5px;color:var(--mu);margin-top:8px;min-height:17px}
+.side{display:grid;gap:14px;grid-template-rows:auto 1fr}
+.pu-chart{height:190px}
+.row{display:grid;grid-template-columns:140px 92px minmax(0,1fr);align-items:center;gap:14px;min-height:52px;border-top:1px solid var(--rule);padding:6px 4px;border-radius:8px;transition:opacity .3s}
+.row:first-of-type{border-top:0}
+.row.pu-dim{opacity:.32}
+.nm{display:flex;align-items:center;gap:8px;font-weight:500}
+.pu-beat:not(.on){opacity:0}
+.foot{font-size:11.5px;color:var(--mu);margin-top:10px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:100px minmax(0,1fr)}.row .pu-dots{display:none}.pu-stage{height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Spend this period</h1><div class="sub">Made-up data. Every element below is from the product-ui kit and is offered, not default.</div></div>
+ <span class="grow"></span>
+ <span class="pill" id="sync"><i></i><span id="synct">Synced</span></span>
+ <button class="btn pu-ripple-host" id="read">Read again</button>
+ <button class="btn pri pu-ripple-host" id="upd">Simulate update</button>
+ <label class="sw"><input type="checkbox" id="mot"> Reduce motion</label>
+</header>
+<div class="pu-bar" id="bar"><b></b></div><div class="pu-bar-label" id="barl"></div>
+<div id="tiles"></div>
+<div class="main">
+ <section class="pu-card pu-arrive" style="--i:4">
+  <div class="ch"><h2 id="gtitle">Spend by category and month</h2><span class="grow"></span>
+   <div class="pu-seg" id="vseg" role="group" aria-label="View"><span class="th"></span><button aria-pressed="true" data-value="flat">Flat</button><button aria-pressed="false" data-value="3d" id="b3d">3D blocks</button></div></div>
+  <div class="pu-stage" id="stage"><div id="grid"></div></div>
+  <div class="note" id="gnote">Flat shows every value. 3D lifts the same boxes: depth is the category.</div>
+  <div class="pu-sweep"></div>
+ </section>
+ <div class="side">
+  <section class="pu-card pu-arrive" style="--i:5"><h2>Total spend</h2><div id="meter"></div><div class="pu-sweep"></div></section>
+  <section class="pu-card pu-arrive" style="--i:6"><div class="ch"><h2>Monthly total</h2><span class="grow"></span>
+   <div class="pu-seg" id="fseg" role="group" aria-label="Chart form"><span class="th"></span><button aria-pressed="true" data-value="bars">Bars</button><button aria-pressed="false" data-value="line">Line</button></div></div>
+   <div id="chart"></div><div class="pu-sweep"></div></section>
+ </div>
+</div>
+<section class="pu-card pu-arrive" style="--i:7"><div class="ch"><h2>Categories</h2><span class="grow"></span><span class="sub">I invoiced · R reconciled · A approved</span></div>
+ <div id="rows"></div>
+ <div class="foot">The bar is spend this period; the tick is the budget. A red beat marks an underspent category with a missing invoice.</div><div class="pu-sweep"></div></section>
+</div>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -28,6 +28,8 @@ If the `dataviz` skill is available, use it for chart form, colour validation an
 | Lanes | what runs when, and what overlaps? | one lane per series (an account, a job, a queue) over time; blocks by type; closed days shaded | blocks drop in per lane |
 | Status dots | is each record in order? | a letter dot per check: filled when in order, outline when pending, bad role when missing, muted when not needed | changed dot pops |
 
+`assets/kit/charts.js` ships the meter, bullet, ring (inside the filter tiles), status dots and the heat grid. The expectation line, small multiples, the ruler and lanes are reference-only for now: build them from the table.
+
 ## One form into another
 
 Changing form keeps identity. Each datum keeps its mark, colour and label, and travels from its old shape to its new one. Never cross-fade two unrelated pictures.
@@ -41,7 +43,7 @@ Order every change the same way:
 
 The whole change takes under .9 s.
 
-- **Bar to line.** Each bar shrinks to its top centre, then the line draws through those points. In reverse, the points drop stems and widen into bars.
+- **Bar to line.** Each bar shrinks to its top centre, then the line draws through those points. In reverse, the points drop stems and widen into bars. In the kit: `barsLine`.
 - **Stacked to grouped.** Segments slide sideways and keep their key order.
 - **List to chart.** Each row's value cell flies to its bar (FLIP).
 - **List to calendar or lanes.** Fly: each chip flies to its dates and stretches over them.
@@ -75,6 +77,8 @@ The fold says "these exact boxes are the blocks". The standard fold, on the togg
 
 Back to flat runs the same steps in reverse at about 60% of the time, on the return spring, with labels last.
 
+`assets/kit/fold3d.js` implements this fold for any grid. It differs in one place: the first frame matches the flat grid pixel for pixel, so the whole grid cross-fades at once in step 5 instead of block by block.
+
 Reduced motion, no WebGL or a lost context: a plain cross-fade (.35 s in, .24 s out) and the flat view.
 
 ### Rendering
@@ -100,7 +104,7 @@ A value change plays as a beat: the block lifts, arcs to its new place, lands wi
 
 ### Performance
 
-- One instanced mesh per role. Upload only when the data changes.
+- One instanced mesh per role. Upload only when the data changes. The kit uses one mesh per block, which is fine up to about 400 blocks.
 - Draw only when something changed. Pause when hidden.
 - Build the renderer after the first useful screen, and warm shaders in idle slices.
 - The quality governor in `motion.md` drops layers in this order: shadows and bloom first, then particles and reflection, then pixel ratio.

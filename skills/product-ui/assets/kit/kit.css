@@ -1,0 +1,134 @@
+/* product-ui kit: motion with a job, utilitarian data visuals, the offered 3D fold.
+   No colours live here. The product's theme supplies these role variables:
+   --bg --sf --sf2 --sf3 --ink --ink2 --mu --rule --ac --acw --ok --okb --wa --wab --bad --badb --sheen --sh
+   Every effect stops under prefers-reduced-motion or :root[data-motion=off]. */
+
+:root{
+  --pu-standard:cubic-bezier(.25,.8,.25,1);
+  --pu-overshoot:cubic-bezier(.2,1.35,.35,1);
+  --pu-lift:cubic-bezier(.22,1.45,.42,1);
+  --pu-settle:cubic-bezier(.3,.9,.4,1);
+  --pu-travel:cubic-bezier(.22,.8,.3,1);
+  --pu-gravity:cubic-bezier(.55,0,1,.45);
+}
+
+/* ---- Progress: every load gets a bar ---- */
+.pu-bar{height:3px;border-radius:2px;background:var(--sf3);overflow:hidden;opacity:0;transition:opacity .2s}
+.pu-bar.on{opacity:1}
+.pu-bar>b{display:block;height:100%;width:0;background:var(--ac);transition:width .35s var(--pu-standard)}
+.pu-bar.ind>b{width:35%;animation:pu-ind 1.2s var(--pu-standard) infinite}
+@keyframes pu-ind{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.pu-bar-label{font-size:11.5px;color:var(--mu);min-height:16px}
+
+/* Working: a light sweep across the area being read; nothing else moves */
+.pu-sweep{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+.pu-reading .pu-sweep{opacity:1}
+.pu-sweep::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-40%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac) 10%,transparent),transparent);animation:pu-sw 2.4s linear infinite}
+@keyframes pu-sw{to{transform:translateX(350%)}}
+
+/* ---- Change signals ---- */
+.pu-arrive{animation:pu-arrive .6s var(--pu-standard) both;animation-delay:calc(var(--i,0) * 50ms)}
+@keyframes pu-arrive{from{opacity:0;transform:translateY(10px)}}
+.pu-better{animation:pu-better 2.4s var(--pu-standard)}
+.pu-worse{animation:pu-worse 2.4s var(--pu-standard)}
+@keyframes pu-better{0%{box-shadow:0 0 0 3px var(--ok),0 0 26px color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes pu-worse{0%{box-shadow:0 0 0 3px var(--bad),0 0 26px color-mix(in srgb,var(--bad) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.pu-still-better{outline:2px solid var(--ok);outline-offset:2px}
+.pu-still-worse{outline:2px solid var(--bad);outline-offset:2px}
+.pu-still-new{outline:2px solid var(--ac);outline-offset:2px}
+.pu-new{animation:pu-new 3.2s var(--pu-standard)}
+@keyframes pu-new{0%,30%{background:var(--acw)}100%{background:transparent}}
+.pu-gone{animation:pu-gone .6s var(--pu-standard) forwards;pointer-events:none}
+@keyframes pu-gone{to{opacity:0;transform:scale(.98)}}
+.pu-shake{animation:pu-shake .7s linear}
+@keyframes pu-shake{10%{transform:translateX(-3px)}25%{transform:translateX(3px)}40%{transform:translateX(-2px)}55%{transform:translateX(2px)}70%{transform:translateX(-1px)}85%{transform:translateX(1px)}}
+
+/* Needs attention: lub-dub heartbeat, a few beats, then rest */
+.pu-beat{width:8px;height:8px;border-radius:50%;background:var(--bad);flex:none}
+.pu-beat.on{animation:pu-beat 1.15s 3 both}
+@keyframes pu-beat{0%,100%{transform:scale(1)}6%{transform:scale(1.55)}14%{transform:scale(1)}27%{transform:scale(1.35)}36%{transform:scale(1)}}
+
+/* Background update: dots drop from the sync indicator to changed rows */
+.pu-drop{position:fixed;left:0;top:0;width:9px;height:9px;pointer-events:none;z-index:50}
+.pu-drop>i{display:block;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.pu-splash{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid var(--ac);border-radius:50%;pointer-events:none;z-index:50;animation:pu-splash .36s var(--pu-standard) forwards}
+@keyframes pu-splash{from{transform:scale(.2);opacity:.9}to{transform:scale(1.4);opacity:0}}
+.pu-more{position:fixed;z-index:50;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ac);color:var(--sf);pointer-events:none;animation:pu-arrive .3s var(--pu-standard) both}
+
+/* Press: ripple from the press point (host needs position:relative; overflow:hidden) */
+.pu-ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:currentColor;opacity:.14;pointer-events:none;animation:pu-ripple .65s var(--pu-standard) forwards}
+@keyframes pu-ripple{to{transform:scale(24);opacity:0}}
+
+/* ---- Tiles that are the filters ---- */
+.pu-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px}
+.pu-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;font:inherit;color:inherit;border:1px solid var(--rule);border-radius:14px;padding:14px 16px;background:var(--sf);cursor:pointer;box-shadow:var(--sh);overflow:hidden;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .45s var(--pu-standard),border-color .2s}
+.pu-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sheen,var(--ac)) 9%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pu-tile:hover::before{opacity:1}
+.pu-tile:hover{--ty:-2px}
+.pu-tile[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),var(--sh)}
+.pu-tile .t{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2)}
+.pu-tile .t i{width:8px;height:8px;border-radius:50%}
+.pu-tile .n{align-self:flex-start;font-size:26px;font-weight:600;line-height:1.15;margin:4px 0 2px;display:inline-block;transform-origin:left center}
+.pu-tile .s{font-size:12px;color:var(--mu)}
+.pu-chips{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;min-height:22px}
+.pu-chip{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--sf2);color:var(--ink2)}
+.pu-ring{position:absolute;top:12px;right:12px;width:34px;height:34px}
+.pu-ring circle{fill:none;stroke-width:4}
+.pu-ring .tr{stroke:var(--sf3)}
+.pu-ring .v{stroke-linecap:round;transition:stroke-dashoffset .9s var(--pu-standard)}
+
+/* ---- Pressed-state segmented toggle (Flat | 3D, Bars | Line) ---- */
+.pu-seg{display:inline-flex;position:relative;background:var(--sf2);border-radius:9px;padding:3px}
+.pu-seg button{position:relative;z-index:1;border:0;background:none;font:inherit;height:26px;padding:0 12px;border-radius:7px;cursor:pointer;font-size:12px;color:var(--mu);transition:color .2s}
+.pu-seg button[aria-pressed=true]{color:var(--ink)}
+.pu-seg button:disabled{opacity:.45;cursor:not-allowed}
+.pu-seg .th{position:absolute;top:3px;bottom:3px;left:0;border-radius:7px;background:var(--sf);box-shadow:var(--sh);transition:transform .35s var(--pu-overshoot),width .35s var(--pu-overshoot)}
+
+/* ---- Meter: how far did it move since before? ---- */
+.pu-meter .v{font-size:26px;font-weight:600;line-height:1.1;margin-top:6px;display:inline-block;transform-origin:left center}
+.pu-track{position:relative;height:8px;border-radius:5px;background:var(--sf3);margin:10px 0 6px}
+.pu-track>b{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ac);transition:width .7s var(--pu-standard)}
+.pu-track>u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink2);border-radius:1px;transition:left .7s var(--pu-standard)}
+.pu-meter .d{font-size:12px;color:var(--mu)}
+
+/* ---- Bullet: are we where we should be? ---- */
+.pu-bullet{display:grid;grid-template-columns:minmax(0,1fr) var(--pu-bullet-text,10.5rem);align-items:center;gap:12px}
+.pu-bullet .pu-track{height:10px;margin:0}
+.pu-bullet .pu-track>b{transition:width .8s var(--pu-standard)}
+.pu-bullet .txt{font-size:12px;color:var(--mu);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pu-bullet .txt.over{color:var(--wa)}
+.pu-bullet .txt.under{color:var(--bad)}
+
+@media (max-width:600px){.pu-bullet{grid-template-columns:minmax(0,1fr);gap:4px}.pu-bullet .txt{text-align:left}}
+
+/* ---- Status dots: is each record in order? ---- */
+.pu-dots{display:flex;gap:5px}
+.pu-dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;flex:none}
+.pu-dot.ok{background:var(--okb);color:var(--ok)}
+.pu-dot.pending{border:1.5px solid var(--wa);color:var(--wa)}
+.pu-dot.missing{background:var(--badb);color:var(--bad)}
+.pu-dot.na{color:var(--mu);opacity:.5}
+
+/* ---- Bars <-> line chart ---- */
+.pu-chart{position:relative;min-height:180px}
+.pu-chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* ---- Heat grid (the flat view) and the fold stage ---- */
+.pu-stage{position:relative;min-height:300px}
+.pu-grid{position:absolute;inset:0;display:grid;gap:5px;transition:opacity .15s linear}
+.pu-grid .cl{font-size:11px;color:var(--mu);text-align:center;align-self:end}
+.pu-grid .rl{font-size:12px;color:var(--ink2);align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pu-grid .c{border-radius:6px;display:grid;place-items:center;font-size:11.5px;color:var(--ink);transition:opacity .3s}
+.pu-grid .c.hi{color:var(--sf)}
+.pu-grid .dim,.pu-dim{opacity:.3}
+.pu-gl{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:none}
+.pu-gl.on{display:block}
+.pu-gl:active{cursor:grabbing}
+.pu-labels .l{position:absolute;left:0;top:0;font-size:11.5px;color:var(--ink2);pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s;transform:translate(-50%,-50%)}
+.pu-labels.on .l{opacity:1}
+.pu-tip{position:absolute;pointer-events:none;background:var(--sf);border:1px solid var(--rule);border-radius:8px;padding:5px 9px;font-size:12px;box-shadow:var(--sh);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:2}
+
+/* ---- Gates ---- */
+:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

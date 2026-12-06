@@ -4,6 +4,9 @@
 2. Every `references/<file>.md` named inside skills/product-ui resolves to a real file.
 3. The plugin version agrees across .claude-plugin/plugin.json and .claude-plugin/marketplace.json.
 4. No #rrggbb colour in skills/product-ui (roles only; hex lives in a product's own theme.md).
+   Covers .md, .css, .js and .html. The kit demo's palette (DEMO_PALETTE) is the one exception.
+6. Every `assets/<path>` named in skills/product-ui, and every `skills/product-ui/assets/<path>`
+   named in README.md, exists.
 5. No banned string in the files this repo writes itself (not the vendored sibling skills).
    The list is private and lives outside the repo: one string per line in ~/.product-ui-banned.txt
    (or the path in PRODUCT_UI_BANNED). Matching is case-insensitive on word boundaries.
@@ -22,6 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OWN = ROOT / "skills" / "product-ui"
 HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
 REF = re.compile(r"references/([A-Za-z0-9_.-]+\.md)")
+ASSET = re.compile(r"(?<![A-Za-z0-9_./-])assets/([A-Za-z0-9_./-]*[A-Za-z0-9_-])")
+DEMO_PALETTE = OWN / "assets" / "kit" / "demo" / "theme.css"
+HEX_TYPES = (".md", ".css", ".js", ".html")
 
 
 def frontmatter(path: Path) -> list[str]:
@@ -71,10 +77,27 @@ def versions() -> list[str]:
 
 def hexes() -> list[str]:
     errs = []
-    for p in OWN.rglob("*.md"):
+    for p in OWN.rglob("*"):
+        if not p.is_file() or p.suffix not in HEX_TYPES or p == DEMO_PALETTE:
+            continue
         for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             if HEX.search(line):
                 errs.append(f"{p.relative_to(ROOT)}:{n}: hex colour (use a role name)")
+    return errs
+
+
+def assets() -> list[str]:
+    errs = []
+    sources = [(p, OWN) for p in OWN.rglob("*.md")] + [(ROOT / "README.md", ROOT / "skills" / "product-ui")]
+    for p, base in sources:
+        text = p.read_text(encoding="utf-8")
+        if p.name == "README.md" and p.parent == ROOT:
+            names = re.findall(r"skills/product-ui/assets/([A-Za-z0-9_./-]*[A-Za-z0-9_-])", text)
+        else:
+            names = ASSET.findall(text)
+        for name in names:
+            if not (base / "assets" / name).exists():
+                errs.append(f"{p.relative_to(ROOT)}: assets/{name} does not exist")
     return errs
 
 
@@ -102,7 +125,7 @@ def main() -> int:
     errs: list[str] = []
     for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):
         errs += frontmatter(skill)
-    errs += links() + versions() + hexes() + banned()
+    errs += links() + versions() + hexes() + assets() + banned()
     for e in errs:
         print("FAIL", e)
     print("check: ok" if not errs else f"check: {len(errs)} problem(s)")

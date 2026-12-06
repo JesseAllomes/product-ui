@@ -1,0 +1,11 @@
+/* Demo palette only. A product never copies this file: it supplies the same role
+   names from its own theme.md (references/styleguides.md). This is the one file
+   under skills/product-ui allowed to hold literal colours; tools/check.py names it. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6fa,#0f1218);--sf:light-dark(#ffffff,#171b23);--sf2:light-dark(#f0f2f7,#1d222c);--sf3:light-dark(#e6e9f0,#262c38);
+--ink:light-dark(#1a1f2b,#eef1f6);--ink2:light-dark(#3a4150,#cfd5df);--mu:light-dark(#667085,#98a2b3);--rule:light-dark(#e3e6ee,#2a303c);
+--ac:light-dark(#2f6fed,#5b8cff);--acw:light-dark(#e8efff,#1d2a47);
+--ok:light-dark(#15803d,#4ade80);--okb:light-dark(#e9f8ef,#12301f);--wa:light-dark(#a16207,#fbbf24);--wab:light-dark(#fdf4dc,#3a2c0c);
+--bad:light-dark(#dc2626,#f87171);--badb:light-dark(#fdecec,#3b1717);--sheen:#f2a65a;
+--sh:light-dark(0 1px 2px #1a1f2b0f,0 1px 2px #0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
