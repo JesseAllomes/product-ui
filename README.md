@@ -8,8 +8,16 @@ it routes to Awwwards-tier specialist skills for the actual build.
 
 See [`skills/product-ui/SKILL.md`](skills/product-ui/SKILL.md) for the full
 process and [`skills/product-ui/references/`](skills/product-ui/references)
-for the styleguide, prototype, aesthetics, use, banned-kits, and native-WinUI
-rules it follows.
+for the styleguide, prototype, aesthetics, use, banned-kits, native-WinUI,
+motion and data-visual rules it follows.
+
+Motion has a job or it is cut: every effect signals a change, attention or
+progress, stays under 0.9 s on the user's own actions, never blocks input and
+switches off under reduced motion. Data visuals sit on the work (meters,
+bullets, expectation lines, small multiples, tiles that are the filters) and
+change form by moving each mark, never by cross-fading. A 3D block view is
+offered beside the flat chart only when the data has a real third axis: the
+flat boxes lift and fold into the blocks and back.
 
 ## The skills
 

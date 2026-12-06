@@ -8,7 +8,7 @@ Produce **3 or 4** directions (4 unless the user asked for 3). Number them 1–4
 
 Each direction is:
 
-1. A **plan card** (short): spatial system, type pair, theme roles used, the one visual risk, the primary task path, empty/error behaviour.
+1. A **plan card** (short): spatial system, type pair, theme roles used, the one visual risk, the primary task path, empty/error behaviour, a motion map (each effect and what it signals, `motion.md`), and the data visuals with whether a 3D view is offered and which data is its third axis (`data-visuals.md`).
 2. A **visual** of the real primary screen (and a second screen only if the job has two peer places). Use image generation. For web, add a single-file HTML prototype only if the user needs to click through navigation; it is throwaway. For native, show the window — do not fake an exe in HTML.
 
 All directions share the decoded styleguide (same mark, roles, voice). They must **not** share a spatial system or a risk. Four recolors of one kit is a failed round — throw it away and do the round again.

@@ -1,13 +1,13 @@
 {
   "name": "product-ui",
   "displayName": "Product UI",
-  "version": "2.0.0",
-  "description": "Load before creating or reshaping any UI (web, desktop, WinUI). Picks web vs native from the job, decodes styleguides, runs a 3-4 prototype loop, and routes to Awwwards-tier specialists for hero sections, below-fold sections, motion, pixel-perfect replication, surgical visual redesign, brand-kit generation, and design-reference imagery. Blocks production UI until the user confirms build readiness.",
+  "version": "2.1.0",
+  "description": "Load before creating or reshaping any UI (web, desktop, WinUI). Picks web vs native from the job, decodes styleguides, runs a 3-4 prototype loop, and routes to Awwwards-tier specialists for hero sections, below-fold sections, motion, pixel-perfect replication, surgical visual redesign, brand-kit generation, and design-reference imagery. Carries function-tied motion and utilitarian data visuals with an offered 2D-to-3D view. Blocks production UI until the user confirms build readiness.",
   "author": {
     "name": "Jesse Allomes"
   },
   "repository": "https://github.com/JesseAllomes/product-ui",
   "license": "MIT",
-  "keywords": ["ui", "design", "frontend", "winui", "prototyping", "skill", "awwwards", "motion", "brandkit", "pixel-perfect", "visual-redesign"],
+  "keywords": ["ui", "design", "frontend", "winui", "prototyping", "skill", "awwwards", "motion", "brandkit", "pixel-perfect", "visual-redesign", "dataviz", "3d"],
   "skills": "./skills/"
 }

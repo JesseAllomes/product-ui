@@ -8,7 +8,9 @@ description: >
   Routes to Awwwards-tier specialist skills for hero sections, below-fold
   sections, motion, pixel-perfect screenshot replication, surgical visual
   redesign of existing code, brand-kit generation, and design-reference image
-  generation. Distinctive, dense, usable surfaces that do not look like
+  generation. Carries function-tied motion and utilitarian data visuals
+  (meters, bullets, expectation lines, tiles as filters, form-to-form morphs,
+  and an offered 2D-to-3D block view). Distinctive, dense, usable surfaces that do not look like
   templated AI. Use when building or restyling UI, visual design, a website,
   an exe, a desktop app, when using a brand guide or saved layout, or when the
   user runs /product-ui or does not want an AI look.
@@ -54,7 +56,7 @@ Follow `references/styleguides.md`, then `references/library.md`. Load or decode
 
 Web hero or landing work: run `awwwards-hero` for the hero and `awwwards-sections` for everything below it as part of generating each prototype's markup, inside the loop below rather than after it — they supply the architectures, this loop supplies the choice and iteration. Native or non-landing web UI: continue with this loop directly.
 
-Follow `references/prototypes.md`. Each direction must also survive `references/banned-kits.md`, `references/aesthetics.md`, and `references/use.md`.
+Follow `references/prototypes.md`. Each direction must also survive `references/banned-kits.md`, `references/aesthetics.md`, and `references/use.md`. Motion follows `references/motion.md`. Any chart, meter or tile follows `references/data-visuals.md`; a 3D view is offered only when its test passes, and flat stays the default.
 
 Show 3–4 distinct prototypes. Wait. The user may pick one, mix parts (“2’s type, 4’s layout, 1’s colour”), request changes, or save a theme/design/layout for later. Generate the next set from that. Repeat until they say it is ready to build.
 
@@ -62,7 +64,7 @@ Show 3–4 distinct prototypes. Wait. The user may pick one, mix parts (“2’s
 
 Only after explicit confirmation. Write the product lock and library save (`references/library.md`). Implement the locked layout, design, and `theme.md` tokens exactly. Web or WinUI as picked in step 1. Verify the real task, empty and error states, keyboard. Native: snap, DPI. Web: desktop and a mobile width if it is a website.
 
-Web build with motion in scope: apply `awwwards-motion` to the locked layout once the static build passes its own gates — motion is the last pass on real markup, never a substitute for it.
+Web build with motion in scope: apply `awwwards-motion` to the locked layout once the static build passes its own gates — motion is the last pass on real markup, never a substitute for it. The gates in `references/motion.md` win over it.
 
 ## Last pass
 
