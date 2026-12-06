@@ -20,10 +20,10 @@ If the `dataviz` skill is available, use it for chart form, colour validation an
 | Meter | how far did it move since before? | value, bar, a tick where "before" was | counts from before to now; better or worse ring |
 | Bullet | are we where we should be today? | fill for actual, tick for expected, value and "n behind / ahead" | fill grows once |
 | Expectation line | on track over time? | actual solid with a soft area; expected dashed; forecast dotted; budget line; today rule; hover crosshair showing expected, actual and the gap | draws once, left to right |
-| Small multiples | is this week normal? | shaded low-to-high band, dashed average, value line, current point larger, "now · avg" label in the ok or warn role | current point pulses once on arrival |
+| Small multiples | is this period normal? | shaded low-to-high band, dashed average, value line, current point larger, "now · avg" label in the ok or warn role | current point pulses once on arrival |
 | Ring | how complete is this set? | arc and count | arc grows once |
 | Ruler | which range do I want? | bars that are the control; a handle sets the range; chosen bars turn the action role; loading bars hatched | bars fill in as data arrives |
-| Lanes | who is doing what, when? | one lane per person or group over time; blocks by type; weekends shaded | blocks drop in per lane |
+| Lanes | what runs when, and what overlaps? | one lane per series (an account, a job, a queue) over time; blocks by type; closed days shaded | blocks drop in per lane |
 | Status dots | is each record in order? | a letter dot per check: filled when in order, outline when pending, bad role when missing, muted when not needed | changed dot pops |
 
 ## One form into another
@@ -42,21 +42,21 @@ The whole change takes under .9 s.
 - **Bar to line.** Each bar shrinks to its top centre, then the line draws through those points. In reverse, the points drop stems and widen into bars.
 - **Stacked to grouped.** Segments slide sideways and keep their key order.
 - **List to chart.** Each row's value cell flies to its bar (FLIP).
-- **List to calendar or lanes.** Fly: each chip flies to its days and stretches over them.
+- **List to calendar or lanes.** Fly: each chip flies to its dates and stretches over them.
 - **Chart to 3D blocks.** The fold, below.
 
 ## The 3D view: offered, never the default
 
 Offer 3D only when every test passes:
 
-1. **A real third axis.** For example time by person by week. Without 3D the data needs paging or small multiples.
+1. **A real third axis.** For example amount by category by month, or volume by queue by day. Without 3D the data needs paging or small multiples.
 2. **The same marks.** Every 3D block is a 2D box lifted off the page, not a new picture.
 3. **Flat stays complete.** The flat view is the default and can do everything the 3D view can. 3D is a pressed-state toggle beside it, remembered per user.
 4. **Readable, by keyboard and screen reader.** Every value readable in 3D is readable in flat, and keyboard and screen-reader users work in flat.
 
 If any test fails, there is no 3D, and that is a valid design choice.
 
-**Axes.** X and Y stay as in the flat chart. Depth holds one layer per series or person, in the flat order. A swap toggle may trade which dimension is depth: blocks re-lay out on springs and the camera moves in 700 ms.
+**Axes.** X and Y stay as in the flat chart. Depth holds one layer per series, in the flat order. A swap toggle may trade which dimension is depth: blocks re-lay out on springs and the camera moves in 700 ms.
 
 ### The fold
 
