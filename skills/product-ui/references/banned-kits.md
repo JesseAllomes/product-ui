@@ -10,7 +10,7 @@ These classes are the failure mode, not the hex values in the examples.
 
 Typical tells: tinted KPI strip; pill chips for state; rounded cards on a flat field; tiny uppercase labels over numbers; gradient status bars; a sidebar that would fit any product.
 
-**Replace with:** the work object as the layout. An invoice tool is a register and a document, not six tiles and a rail. Metrics appear where the work needs them (on the row, in the document, in the command that uses them). If a destination is not a peer place, it is not a nav item.
+**Replace with:** the work object as the layout. An invoice tool is a register and a document, not six tiles and a rail. Metrics appear where the work needs them (on the row, in the document, in the command that uses them). If a destination is not a peer place, it is not a nav item. Tiles that are the filter control for the list below them are the work, not a KPI strip (`data-visuals.md`).
 
 ## Wizard-skin exe kit
 
