@@ -21,15 +21,15 @@ Each prototype’s plan card names: primary job, happy path, keyboard, empty/err
 - Destructive is two-step, reversible where possible. Native uses the WinUI confirm pattern, not a red rectangle.
 - Defaults do the common job. Advanced behind a fold.
 - Operator density: all-day users get more signal per glance; one-time users get a calmer path. Match the audience in the plan.
-- Visible focus. Reduced motion. Contrast from the theme.
+- Every load shows a progress bar: determinate when step and total are known.
 
 ## Efficient
 
-- First useful action is immediate. Native: fast start, OS pickers, no webview. Web: no motion library, no dashboard-kit JS, no waterfall on the first screen.
+- First useful action is immediate. Native: fast start, OS pickers, no webview. Web: no animation library, no dashboard-kit JS, no waterfall on the first screen. Motion is CSS, the Web Animations API, or one small animation loop.
 - Do not fetch what you will not show. Do not render what you will not use. Long lists: virtualize.
 - Local jobs stay local (WinUI). Do not put file/operator tools behind a URL.
 - One round-trip for one human action where you can. No shell-then-tiles-then-table.
-- Motion never blocks input. If it is not the signature, it is not there.
+- Motion never blocks input and never moves what the user is typing into, sorting or filtering (`motion.md`).
 
 Web + React: use `vercel-react-best-practices` for implementation performance. Do not copy those rules here.
 

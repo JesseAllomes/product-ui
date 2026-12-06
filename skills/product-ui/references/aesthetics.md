@@ -14,7 +14,7 @@ Edgy lives in **identity**. The task path stays obvious. A beautiful trap is sti
 6. **Type is the brand.** Distinctive display + a work face that can set dense data. No Inter, Geist, or system-ui as the personality.
 7. **Same styleguide, different expression.** Prototypes share roles from `theme.md`. They do not share layout or risk.
 8. **Light and dark are two designs** or one committed mode.
-9. **Motion is the signature or it is absent.** One orchestrated moment. No motion library as decoration.
+9. **Motion has a job or it is cut.** Every effect signals a change, attention or progress (`motion.md`). Big moves are for the user's own action or a rare event; everything else is small. No animation library as decoration.
 10. **Recolor test.** If swapping the palette yields a different product, it is a kit. Revise.
 
 Spend the risk on mark, type, crop, material, or one object. Do not spend it on hiding the work.
