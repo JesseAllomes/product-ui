@@ -2,6 +2,8 @@
 
 Charts, meters and tiles are tools first. They answer one question each, at a glance, where the work happens.
 
+Every element here is offered, not default. Suggest one in the plan card's Offered line when it answers a question the user has on that screen, and build it once they take it. Working web versions are in `assets/kit/`.
+
 If the `dataviz` skill is available, use it for chart form, colour validation and marks. This file covers what product-ui adds: where data graphics sit, how they move, how one form turns into another, and when a 3D view may be offered.
 
 ## Where they sit
@@ -54,7 +56,7 @@ Offer 3D only when every test passes:
 3. **Flat stays complete.** The flat view is the default and can do everything the 3D view can. 3D is a pressed-state toggle beside it, remembered per user.
 4. **Readable, by keyboard and screen reader.** Every value readable in 3D is readable in flat, and keyboard and screen-reader users work in flat.
 
-If any test fails, there is no 3D, and that is a valid design choice.
+When every test passes, suggest the 3D view in the Offered line, naming its third axis. If any test fails, there is no 3D, and that is a valid design choice.
 
 **Axes.** X and Y stay as in the flat chart. Depth holds one layer per series, in the flat order. A swap toggle may trade which dimension is depth: blocks re-lay out on springs and the camera moves in 700 ms.
 

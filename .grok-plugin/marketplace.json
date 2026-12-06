@@ -8,7 +8,7 @@
     {
       "name": "product-ui",
       "displayName": "Product UI",
-      "description": "Load before creating or reshaping any UI (web, desktop, WinUI). Picks web vs native from the job, decodes styleguides, runs a 3-4 prototype loop, and routes to Awwwards-tier specialists for hero sections, below-fold sections, motion, pixel-perfect replication, surgical visual redesign, brand-kit generation, and design-reference imagery. Carries function-tied motion and utilitarian data visuals with an offered 2D-to-3D view. Blocks production UI until the user confirms build readiness.",
+      "description": "Load before creating or reshaping any UI (web, desktop, WinUI). Picks web vs native from the job, decodes styleguides, runs a 3-4 prototype loop, and routes to Awwwards-tier specialists for hero sections, below-fold sections, motion, pixel-perfect replication, surgical visual redesign, brand-kit generation, and design-reference imagery. Suggests function-tied motion and utilitarian data visuals, including a 2D-to-3D view, where the data fits, and ships them as a working web kit. Blocks production UI until the user confirms build readiness.",
       "category": "design",
       "source": {
         "type": "local",

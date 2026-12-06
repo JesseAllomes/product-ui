@@ -1,6 +1,6 @@
 # Motion
 
-Motion tells the user what just changed, what needs them, and that work is under way. Every effect has a job, and the plan card names it. An effect with no job gets cut. A screen with no motion at all is unfinished.
+Motion tells the user what just changed, what needs them, and that work is under way. Effects are offered, not assumed: the plan card's Offered line suggests the ones whose job this product has, and only those the user takes are built. An effect with no job gets cut. The gates below apply to every screen, whether or not any effect is taken.
 
 ## Gates
 

@@ -15,9 +15,13 @@ Motion has a job or it is cut: every effect signals a change, attention or
 progress, stays under 0.9 s on the user's own actions, never blocks input and
 switches off under reduced motion. Data visuals sit on the work (meters,
 bullets, expectation lines, small multiples, tiles that are the filters) and
-change form by moving each mark, never by cross-fading. A 3D block view is
-offered beside the flat chart only when the data has a real third axis: the
-flat boxes lift and fold into the blocks and back.
+change form by moving each mark, never by cross-fading. A 3D block view can sit
+beside the flat chart when the data has a real third axis: the flat boxes lift
+and fold into the blocks and back.
+
+None of this is a default. The skill suggests motion, data visuals and the 3D
+view where the data fits, and builds only what you take. The working web
+versions ship in [`skills/product-ui/assets/kit/`](skills/product-ui/assets/kit).
 
 ## The skills
 
